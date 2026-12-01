@@ -1,0 +1,4 @@
+Explicit user adoption of one complete overview, not a second completed attempt.
+The adopted output must be bound by signature to the exact request, output hash and Session. Source, completion and hard window checks remain enforced. The interrupted auxiliary call retains status=reserved, held reservation and unknown usage; it is not settled or priced as zero.
+A separately signed, exact-ledger-bound exception permits only read-only snapshots and use of the already approved frozen overview. New summary spending remains blocked until the uncertain ledger is resolved. All original outputs, failure history and charges remain preserved. No new summary model request is needed for this adoption.
+On a one-time migration, a reviewed V2 source cut remains pinned even if failed turns have appended since that cut was prepared; complete dialogue protection is still checked.

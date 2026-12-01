@@ -1,0 +1,11 @@
+R5.5 最小修复与限制（2026-11-07）
+输入：R5.4.1，经现场只读证据确认 standard 共用压缩组。用户要求保留鱼鱼原始 Session、原生 Flash 1017、其他会话的 DSH 机制。
+运行代码唯一改动：src/shared-desktop-preset.mjs。
+- 替换此前自写 sharedPruner + SharedV1Compaction + nativeFallback 第二套实例的复合桥。
+- 在原 standard compaction isolate 内仅装配继承 DSH 原生 BasicCompactionEngine 和 ToolResultPruner 的各一个实例，以及官方 Command.apply。
+- 只有目标 Session 的 compactIfNeeded/compactNow/compactRegion/pruneSession 受守卫；对所有其他 Session 均调用 super 的 DSH 原生实现，原始配置参数不变。
+- 如果鱼鱼未完成 R6 有效签名续办，单会话守卫 fail-closed；所有其他会话的原生处理仍应继续。
+- 保留现有全部 200+50、reasoning、S2.3、预算硬限、原生日志读取、R6 权限，未改变这些代码。
+测试：本地 67/67 PASS（合成、隔离，不是实际 Windows 宿主运行）；native-class-isolation 6 条测试新增，其余 61 条旧回归保留。
+关键未验证：正式 Windows DSH 服务装配/冷恢复/真实 native overflow、R6 真票据、连续多日稳定性。
+决定：修复候选；不得在未有 R6 新有效签名时启用或提前修改 standard Preset。

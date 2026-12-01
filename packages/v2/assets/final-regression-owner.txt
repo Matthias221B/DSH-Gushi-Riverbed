@@ -1,0 +1,128 @@
+TAP version 13
+# Subtest: one exact root/session is visible across different Cordis child contexts
+ok 1 - one exact root/session is visible across different Cordis child contexts
+  ---
+  duration_ms: 0.721548
+  type: 'test'
+  ...
+# Subtest: a second owner cannot hijack a live target session
+ok 2 - a second owner cannot hijack a live target session
+  ---
+  duration_ms: 0.620027
+  type: 'test'
+  ...
+# Subtest: two distinct target sessions can coexist without cross-authority
+ok 3 - two distinct target sessions can coexist without cross-authority
+  ---
+  duration_ms: 1.11498
+  type: 'test'
+  ...
+# Subtest: the bridge refuses unsupported root contexts instead of guessing
+ok 4 - the bridge refuses unsupported root contexts instead of guessing
+  ---
+  duration_ms: 0.194277
+  type: 'test'
+  ...
+# (node:8940) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: finish never prematurely marks R6 ACTIVE; native durable assistant event does
+ok 5 - finish never prematurely marks R6 ACTIVE; native durable assistant event does
+  ---
+  duration_ms: 7.368242
+  type: 'test'
+  ...
+# Subtest: native durability failure keeps R6 PENDING and never silently promotes
+ok 6 - native durability failure keeps R6 PENDING and never silently promotes
+  ---
+  duration_ms: 2.378991
+  type: 'test'
+  ...
+# Subtest: foreign-session or mismatched model event cannot activate R6
+ok 7 - foreign-session or mismatched model event cannot activate R6
+  ---
+  duration_ms: 1.864258
+  type: 'test'
+  ...
+# Subtest: tool-call finish does not promote PENDING even after tool-only native event
+ok 8 - tool-call finish does not promote PENDING even after tool-only native event
+  ---
+  duration_ms: 1.7704
+  type: 'test'
+  ...
+# Subtest: aborted native turn never marks R6 ACTIVE, even after valid assistant event
+ok 9 - aborted native turn never marks R6 ACTIVE, even after valid assistant event
+  ---
+  duration_ms: 2.231692
+  type: 'test'
+  ...
+# Subtest: turn end without exact matching assistant reply never marks R6 ACTIVE
+ok 10 - turn end without exact matching assistant reply never marks R6 ACTIVE
+  ---
+  duration_ms: 3.257981
+  type: 'test'
+  ...
+# Subtest: fake Session with same string id cannot authorize native response
+ok 11 - fake Session with same string id cannot authorize native response
+  ---
+  duration_ms: 1.780154
+  type: 'test'
+  ...
+# Subtest: live Session identity remains eligible for verified reply completion
+ok 12 - live Session identity remains eligible for verified reply completion
+  ---
+  duration_ms: 1.930676
+  type: 'test'
+  ...
+# (node:8941) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: missing shared service has distinct fail-closed diagnosis
+ok 13 - missing shared service has distinct fail-closed diagnosis
+  ---
+  duration_ms: 3.321315
+  type: 'test'
+  ...
+# Subtest: PENDING without a new signed runtime permit remains blocked
+ok 14 - PENDING without a new signed runtime permit remains blocked
+  ---
+  duration_ms: 0.947622
+  type: 'test'
+  ...
+# Subtest: ACTIVE without a verifiable authority is not accepted
+ok 15 - ACTIVE without a verifiable authority is not accepted
+  ---
+  duration_ms: 0.754877
+  type: 'test'
+  ...
+# Subtest: authorized target remains provider- and model-scoped
+ok 16 - authorized target remains provider- and model-scoped
+  ---
+  duration_ms: 1.009544
+  type: 'test'
+  ...
+# Subtest: forged authority for a different session or provider is rejected
+ok 17 - forged authority for a different session or provider is rejected
+  ---
+  duration_ms: 1.669881
+  type: 'test'
+  ...
+# Subtest: isolated Preset can resolve the exact V1-owned bridge without Cordis service visibility
+ok 18 - isolated Preset can resolve the exact V1-owned bridge without Cordis service visibility
+  ---
+  duration_ms: 0.774085
+  type: 'test'
+  ...
+# Subtest: Cordis visible owner conflict is rejected without using either authority
+ok 19 - Cordis visible owner conflict is rejected without using either authority
+  ---
+  duration_ms: 0.88522
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80.689694

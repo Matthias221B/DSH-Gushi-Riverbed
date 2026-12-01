@@ -1,0 +1,26 @@
+R5.6 单会话 V1 / 预算账本续办局部修复（仅离线验收）
+
+R5.5 现场阻断：V05_BUDGET_GRANT_CONFLICT。Personal flow 的授权 JSON 整体哈希
+是旧账本 grantHash；新的 TGZ 必须变更 candidateSha256，因而新授权哈希必然不同。
+
+修改：仅 src/v05-personal-flow-runtime.mjs，新增 rebindUnusedPersonalFlowBudget。
+正常 R6 续办签名后，显式从新签名的 personalFlow.previousGrantHash 读取上一授权哈希；
+只允许旧账本 state.calls=0, charged=0, held=0, stopped=false, requests=[] 承接，
+保留 previousState 完整副本及原 SHA-256、来源/目标授权哈希、目标包 SHA 和 decisionId
+在 grantTransfers 中。原子写入、回读后旧授权不可复用，账本仍同一个文件。
+有真实调用、已用费用、预留费用、停止状态、旧哈希不匹配、记录异常或恢复态旧签名：拒绝。
+
+本变化不会自行生成新 R6 签名，也不会读取 Windows 正式状态或直接安装。
+签发新续办票据时需：新 TGZ SHA-256、新 runtimeFlowPolicyHash、
+当前已批准 S2.3 摘要的原始证据、旧账本 grantHash、合法 Ed25519 可信签名。
+签名覆盖整个 payload，包括 personalFlow.previousGrantHash 与采纳决策的散列。
+如果找不到合法签发途径，保持原标准 Preset 不变，停止，不允许 Codex 绕过。
+
+R5.5 -> R5.6 保留：48 个运行模块总数；原生压缩器子类接线；
+原生 DeepSeek account / deepseek-flash 不改；原始 Session 和小屋不改；
+分代保护 200 原话 + 50 工具；完整 S2.3 自动摘要源码和授权/证据/费用门禁；
+硬保护线 727040、预留输出 256000、额外空间 65536；
+R6 原 PENDING 只在真实原生回复持久化后 ACTIVE。
+
+测试：83/83 离线 PASS，包含真实原子文件账本与 R6 PENDING 不变的回读。
+正式 Windows DSH: NOT VERIFIED。有效 R6 信封: 未签发。不可宣布正式上线。

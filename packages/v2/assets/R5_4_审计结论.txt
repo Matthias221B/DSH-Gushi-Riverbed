@@ -1,0 +1,19 @@
+V1 R5.4 离线技术复核（资料：R5.3 原包 + DSH 0.2.1-rc.3 官方源码）
+
+【发现及修复】
+R5.3 在已完成恰好 200 个回合时就使用“长历史+需已批准初始摘要”的路径；此时本不应存在窗口外旧区间，却可能拒发。
+R5.4 局部修改 3 个现有模块 shared-desktop.mjs / shared-verified-generation.mjs / short-verified-generation.mjs：短历史路径支持 0..200 回合，已完成 201 回合起进入带摘要的长历史路径。无新运行模块、无新依赖、无模型注册修改。
+
+【自检结果】
+Node v22.16.0 --experimental-vm-modules；53 项离线测试 53 PASS / 0 FAIL；48 个运行 mjs 语法通过；97 处相对导入全部存在；所有非内建外部导入均已声明 peerDependencies。
+共享运行入口的静态依赖图共 32 个运行模块；包含 flash-draft-bridge / personal-flow / v05-personal-flow-runtime / v05-approved-provider / v05-frozen-digest 的实际可达调用模块；未触达旧 provider-registration.mjs 和 desktop-plugin.mjs。
+S2.3 prompt 文件 SHA-256: 006f088f49da1ce95dafc91ec1d5a92f45e6faff1a2be66fececae318c63c743。真正 import 相关模块成功。
+自动摘要模拟真实 produceAndAuthorize 核心（无网络）：检查一次调用、预算台账、来源别名还原、证据持久写入、审核证明、摘要消息转换，PASS。未验证真实用户 API、凭据、收费和 native Windows Service。
+
+【未达到的验收】
+R5.3 的 bundle.patch.yml 只插入默认禁用的根插件，并没有自动替换原版 standard Preset 已有 compaction 子项。因此不能说原包“直接启用必然无冲突”。
+本包仍需要 Codex 按 CODEX_README.txt 只做目标 Preset 的原位接线（不能叠加第二套 compaction），以及检查目标真实 sessionId/preset/签名恢复授权。
+无用户本机运行证据、无受保护首次真实回复、无实际冷启动恢复、无和其他会话共用 Preset 的真实集成验收。不得声称 PRODUCTION PASS。
+
+【验收分类】
+源码/离线回归 PASS；摘要核心合成闭环 PASS；正式装配兼容 CONDITIONAL / NOT VERIFIED；稳定上线 NOT VERIFIED。

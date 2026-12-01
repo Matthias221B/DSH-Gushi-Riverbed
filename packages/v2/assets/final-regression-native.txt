@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: V1 generation controller admits exact native logged request after durable floor
+ok 1 - V1 generation controller admits exact native logged request after durable floor
+  ---
+  duration_ms: 135.499862
+  type: 'test'
+  ...
+# Subtest: native-logged S2.3 historical digest is a single approved source, never post-hoc injected
+ok 2 - native-logged S2.3 historical digest is a single approved source, never post-hoc injected
+  ---
+  duration_ms: 63.310441
+  type: 'test'
+  ...
+# Subtest: complete 200+50 protected recent history, only old prefix archived
+ok 3 - complete 200+50 protected recent history, only old prefix archived
+  ---
+  duration_ms: 7.308487
+  type: 'test'
+  ...
+# Subtest: approved digest or checkpoint is retained, no unprotected native summary
+ok 4 - approved digest or checkpoint is retained, no unprotected native summary
+  ---
+  duration_ms: 0.623191
+  type: 'test'
+  ...
+# Subtest: never shadow most recent protected turn with an overbroad scope
+ok 5 - never shadow most recent protected turn with an overbroad scope
+  ---
+  duration_ms: 0.732463
+  type: 'test'
+  ...
+# Subtest: same native request preserved without second waterfall
+ok 6 - same native request preserved without second waterfall
+  ---
+  duration_ms: 0.660347
+  type: 'test'
+  ...
+# Subtest: native input rewrite is rejected before provider dispatch
+ok 7 - native input rewrite is rejected before provider dispatch
+  ---
+  duration_ms: 0.285422
+  type: 'test'
+  ...
+# Subtest: foreign sessions preserve exactly one original dispatch
+ok 8 - foreign sessions preserve exactly one original dispatch
+  ---
+  duration_ms: 0.89287
+  type: 'test'
+  ...
+# Subtest: duplicate call on same protected request rejected before extra billing
+ok 9 - duplicate call on same protected request rejected before extra billing
+  ---
+  duration_ms: 0.25727
+  type: 'test'
+  ...
+# Subtest: later prepend middleware still runs once, and cannot force duplicate native dispatch
+ok 10 - later prepend middleware still runs once, and cannot force duplicate native dispatch
+  ---
+  duration_ms: 0.180137
+  type: 'test'
+  ...
+# Subtest: native log request must remain exactly identical after approval
+ok 11 - native log request must remain exactly identical after approval
+  ---
+  duration_ms: 0.376847
+  type: 'test'
+  ...
+# Subtest: native logged surface is accepted by original V1 two-tier provenance validator
+ok 12 - native logged surface is accepted by original V1 two-tier provenance validator
+  ---
+  duration_ms: 19.018985
+  type: 'test'
+  ...
+# Subtest: cross-boundary tool result pulls the full originating turn into the direct floor
+ok 13 - cross-boundary tool result pulls the full originating turn into the direct floor
+  ---
+  duration_ms: 2.506106
+  type: 'test'
+  ...
+# Subtest: immutable historical text and reasoning are not replaced in protected 200
+ok 14 - immutable historical text and reasoning are not replaced in protected 200
+  ---
+  duration_ms: 0.894462
+  type: 'test'
+  ...
+# Subtest: existing valid reversed native checkpoint boundaries are not rejected by V1
+ok 15 - existing valid reversed native checkpoint boundaries are not rejected by V1
+  ---
+  duration_ms: 2.046787
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 300.759543

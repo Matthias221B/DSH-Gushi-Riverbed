@@ -1,0 +1,5 @@
+# Installable profile layer, deliberately disabled. No automatic binding.
+- insert:
+  - id: fish-memory-v1
+    name: local-fish-memory-a68s-shadow
+    disabled: true

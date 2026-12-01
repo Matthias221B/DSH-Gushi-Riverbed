@@ -1,0 +1,56 @@
+{
+  "name": "local-fish-memory-a68s-shadow",
+  "version": "1.0.0-shadow.A68S.3-R6.2-personal-v81-s2.3-scoped-owner-r5.6.9-image-active-scope",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/shared-desktop.mjs",
+    "./package.json": "./package.json",
+    "./confirmed-connect": "./src/confirmed-connect.mjs",
+    "./v05-frozen-digest": "./src/v05-frozen-digest.mjs",
+    "./v05-approved-provider": "./src/v05-approved-provider.mjs",
+    "./controlled-enrollment": "./src/controlled-enrollment.mjs",
+    "./session-source-binding": "./src/session-source-binding.mjs",
+    "./personal-flow": "./src/personal-flow.mjs",
+    "./flash-draft-bridge": "./src/flash-draft-bridge.mjs",
+    "./v05-personal-flow-runtime": "./src/v05-personal-flow-runtime.mjs",
+    "./native-dialogue-source": "./src/native-dialogue-source.mjs",
+    "./shared-preset": "./src/shared-desktop-preset.mjs",
+    "./v2-summary-plan": "./src/v2-summary-plan.mjs",
+    "./v2-history-days": "./src/v2-history-days.mjs",
+    "./v2-summary-execution": "./src/v2-summary-execution.mjs",
+    "./v2-personal-flow": "./src/v2-personal-flow.mjs",
+    "./v2-rollback-flow": "./src/v2-rollback-flow.mjs",
+    "./one-time-history-revision": "./src/one-time-history-revision.mjs",
+    "./one-time-file-transition": "./src/one-time-file-transition.mjs"
+  },
+  "files": [
+    "src",
+    "assets",
+    "vendor",
+    "bundle.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./bundle.patch.yml"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.5",
+    "@deepseek-ai/cosmokit": "1.8.6",
+    "@deepseek-ai/dsh-command-compact": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-commands": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-compaction-basic": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-compaction-tool-result-pruner": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-home-paths": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-llm": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-llm-deepseek-account": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-session": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-session-format-catalog": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-token-meter": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-tools": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-session-format": "0.2.1-rc.3"
+  }
+}
